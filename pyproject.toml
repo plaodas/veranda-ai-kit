@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veranda-ai-kit"
+version = "0.1.0"
+description = "Offline research kit for small character language models"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.4,<3", "safetensors>=0.4,<1", "numpy>=1.26,<3", "filelock>=3,<5"]
+
+[project.scripts]
+veranda-kit = "veranda_kit.cli:main"
+veranda-garden = "veranda_kit.launcher:main"
+
+[tool.setuptools.package-data]
+veranda_kit = ["starter.txt", "static/*"]
+
+[tool.setuptools.packages.find]
+include = ["veranda_kit*"]
