@@ -1,0 +1,158 @@
+<a class="skip-link" href="#main-heading">本文へ</a>
+<header class="masthead">
+  <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true"><i></i></span>
+    <span>Veranda AI<small>ヨハケン研究キット No.000</small></span>
+  </a>
+  <nav aria-label="主な場所">
+    <a href="#home" data-nav="home" aria-current="page">ベランダ</a>
+    <a href="#marks" data-nav="marks">観察のしおり</a>
+    <!-- COMPARISON_NAV -->
+    <a href="#guide" data-nav="guide">栽培指南書</a>
+  </nav>
+</header>
+<main id="main">
+  <p id="status" class="status" role="status">保存先を確認しています。</p>
+  <p id="storage-warning" class="storage-warning"></p>
+  <div id="missing" class="sheet" hidden></div>
+  <div id="home" data-view>
+    <section class="hero" aria-labelledby="home-heading">
+      <div class="hero-copy">
+        <h1 id="home-heading" tabindex="-1">ベランダ</h1>
+        <p>小さな言語モデルを育て、<br>そこに現れた言葉を観察する場所。</p>
+        <a class="button primary" id="new-link" href="#new">はじめての栽培</a>
+      </div>
+    </section>
+    <div class="home-grid">
+      <section aria-labelledby="shelf-heading">
+        <div class="section-title"><h2 id="shelf-heading">ベランダの個体</h2>
+          <button type="button" id="refresh" class="quiet" disabled>一覧を更新</button>
+        </div>
+        <div id="individuals" class="pot-grid"></div>
+        <p id="plant-caption" class="muted caption" hidden>鉢の姿は学習の進捗を表します。</p>
+        <!-- ARCHIVED_SHELF -->
+      </section>
+      <aside class="windowsill" aria-label="最近の観察としおり">
+        <section id="glimpse" class="glimpse" aria-labelledby="glimpse-heading" hidden>
+          <h2 id="glimpse-heading">最近の観察</h2>
+          <p id="glimpse-text" class="passage"></p>
+          <a id="glimpse-link">観察を開く</a>
+        </section>
+        <section class="marks-shelf" aria-labelledby="mark-shelf-heading">
+          <h2 id="mark-shelf-heading">観察のしおり</h2>
+          <div id="recent-marks" class="recent-marks"></div>
+          <a id="all-marks" href="#marks" hidden>しおりをすべて見る</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <section id="new" data-view hidden>
+    <a class="back" href="#home">← ベランダ</a>
+    <h1 tabindex="-1">新しい個体を播種</h1>
+    <form id="create" class="sheet form-stack">
+      <p>種をまくと、学習前の状態を保存します。</p>
+      <label for="name">個体の名前（任意）</label>
+      <input id="name" maxlength="80" autocomplete="off" placeholder="あとから名前をつける">
+      <details class="disclosure">
+        <summary>学習条件を選ぶ</summary>
+        <label for="profile">学習条件</label>
+        <select id="profile">
+          <option value="short">練習用・50更新まで</option>
+          <option value="long">長時間用・5,000更新まで</option>
+        </select>
+        <!-- MODEL_SEED_FIELD -->
+        <!-- LOCAL_TEXT_FIELD -->
+      </details>
+      <div><button type="submit" id="sow" class="primary" disabled>播種する</button></div>
+    </form>
+  </section>
+  <section id="details" data-view hidden>
+    <a class="back" href="#home">← ベランダ</a>
+    <div class="individual-header">
+      <div id="individual-plant"></div>
+      <div><h1 id="individual-heading" tabindex="-1"></h1><p class="muted" id="individual-state"></p></div>
+    </div>
+    <div class="individual-layout">
+      <section class="sheet cultivation" aria-labelledby="cultivation-heading">
+        <h2 id="cultivation-heading">栽培</h2>
+        <p id="save-position" class="muted"></p>
+        <progress id="growth" aria-labelledby="save-position" value="0" max="50"></progress>
+        <div class="actions">
+          <button type="button" id="train" class="primary" disabled>栽培を始める</button>
+          <button type="button" id="pause" hidden disabled>一時停止</button>
+        </div>
+        <p id="training-progress" class="muted"></p>
+        <details class="disclosure">
+          <summary>今回の更新数</summary>
+          <label for="budget" class="sr-only">今回進める更新数</label>
+          <select id="budget">
+            <option value="10">10 更新</option><option value="50">50 更新</option>
+            <option value="500">500 更新</option><option value="5000">5,000 更新</option>
+          </select>
+        </details>
+      </section>
+      <section class="sheet observation-section" aria-labelledby="observation-heading">
+        <div class="section-title"><h2 id="observation-heading" tabindex="-1">観察</h2>
+          <button type="button" id="observe" disabled>文章を生成</button>
+        </div>
+        <div id="observations"></div>
+      </section>
+    </div>
+    <div class="individual-notes">
+      <section class="sheet" aria-labelledby="journal-heading">
+        <h2 id="journal-heading">栽培日誌</h2>
+        <div id="journal"></div>
+      </section>
+      <section class="sheet" aria-labelledby="provenance-heading">
+        <h2 id="provenance-heading">来歴と条件</h2>
+        <div id="provenance"></div>
+        <details id="rename-details" class="disclosure">
+          <summary>名前を変える</summary>
+          <form id="rename" class="form-stack">
+            <label for="rename-name">個体の名前（任意）</label>
+            <input id="rename-name" maxlength="80" autocomplete="off">
+            <div><button type="submit" id="rename-button" data-write>名前を保存</button></div>
+          </form>
+        </details>
+        <details class="disclosure">
+          <summary>実験条件と訓練 Loss</summary>
+          <div id="conditions"></div>
+        </details>
+        <a class="back" id="open-research">研究記録を書き出す</a>
+        <!-- POT_MANAGEMENT -->
+      </section>
+    </div>
+  </section>
+  <section id="marks" data-view hidden>
+    <a id="marks-back" class="back" href="#home">← ベランダ</a>
+    <h1 tabindex="-1">観察のしおり</h1>
+    <div id="mark-list" class="mark-list"></div>
+  </section>
+  <section id="guide" data-view hidden>
+    <a class="back" href="#home">← ベランダ</a>
+    <h1 tabindex="-1">栽培指南書</h1>
+    <!-- RELEASE_GUIDE -->
+  </section>
+  <section id="backup" data-view hidden>
+    <a class="back" href="#home">← ベランダ</a>
+    <h1 tabindex="-1">保存とバックアップ</h1>
+    <div class="sheet form-stack">
+      <p>日常の保存先はこのブラウザです。別の端末へ移すときや、サイトデータを削除する前にファイルを作成できます。ファイルには学習テキスト、モデルの状態、観察記録が入ります。</p>
+      <!-- BACKUP_PRIVACY -->
+      <div class="actions">
+        <button type="button" id="export-all" disabled>全体のファイルを準備</button>
+        <button type="button" id="export-one" disabled>開いていた個体のファイルを準備</button>
+      </div>
+      <a id="backup-link" class="button" hidden>準備したバックアップを保存</a>
+      <a id="recovery-link" class="button" hidden>未保存の学習状態を退避</a>
+      <button type="button" id="persist" hidden>ブラウザに保存データの保護を求める</button>
+      <label for="import">バックアップまたは対応する試験用 JSON を読み込む</label>
+      <input type="file" id="import" accept=".json,application/json" disabled>
+    </div>
+  </section>
+  <!-- RESEARCH_SHARE -->
+  <!-- COMPARISON_PAGES -->
+</main>
+<footer>
+  <span>Veranda AI — 人工知能の栽培と育種</span>
+  <a href="#backup">保存とバックアップ</a>
+</footer>

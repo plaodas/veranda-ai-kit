@@ -1,0 +1,7 @@
+#share { max-width: 56rem; margin-inline: auto; }
+.file-preview { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 25rem; overflow: auto;
+    border: 1px solid var(--line); border-radius: .45rem; background: var(--sage); padding: .85rem; font-size: .88rem; }
+#research-preview-label { margin-top: 1rem; }
+#research-form .check-label { font-weight: 500; }
+#notebook-preview { max-height: 32rem; }
+.guide details { margin-top: .75rem; }

@@ -1,0 +1,14 @@
+<details class="disclosure" id="local-text-settings">
+  <summary>自分の学習テキストを使う</summary>
+  <p class="muted caption">選択しなければ同梱テキストを使います。UTF-8のプレーンテキストを、2行以上・64 KiB以下で用意してください。</p>
+  <label for="training-text">学習テキスト</label>
+  <input id="training-text" type="file" accept=".txt,text/plain">
+  <button type="button" id="reset-training-text" class="quiet">同梱テキストに戻す</button>
+  <label for="text-origin">作者・出典など（任意）</label>
+  <input id="text-origin" maxlength="200">
+  <label for="text-rights">利用条件のメモ（任意）</label>
+  <input id="text-rights" maxlength="300">
+  <p id="text-status" role="status"></p>
+  <pre id="text-preview" class="file-preview" aria-label="前処理後のテキストの冒頭" hidden></pre>
+  <p class="muted caption">改行を統一し、空白だけの行を除きます。行の境目で約8対2に分け、前半を学習に使います。保留側の評価指標は初版の対象外です。原文はこのブラウザと復元用バックアップに保存されます。</p>
+</details>

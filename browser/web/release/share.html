@@ -1,0 +1,19 @@
+<section id="share" data-view hidden>
+  <a class="back" id="research-back" href="#home">← 個体の観察</a>
+  <h1 tabindex="-1">研究記録を書き出す</h1>
+  <form class="sheet form-stack" id="research-form">
+    <p id="research-name"></p>
+    <p class="muted">選んだ項目を共有用 JSON にします。学習原文、モデルの重み、開票前の候補対応を含む復元には「保存とバックアップ」を使います。</p>
+    <label class="check-label"><input id="research-conditions" type="checkbox" name="fields" value="conditions" checked>実験条件と再現情報</label>
+    <label class="check-label"><input id="research-provenance" type="checkbox" name="fields" value="provenance">ファイル名・出典・利用条件</label>
+    <label class="check-label"><input type="checkbox" name="fields" value="training" checked>更新数と訓練 Loss</label>
+    <label class="check-label"><input type="checkbox" name="fields" value="observations">生成全文</label>
+    <label class="check-label"><input type="checkbox" name="fields" value="notes">日誌としおり</label>
+    <label class="check-label"><input type="checkbox" name="fields" value="identity">個体名・ID・親の参照</label>
+    <label class="check-label"><input type="checkbox" name="fields" value="selection">開票済みの選抜・理由・評価の記録</label>
+    <div><button type="submit" class="primary" id="prepare-research">選んだ項目をプレビュー</button></div>
+  </form>
+  <h2 id="research-preview-label" hidden>書き出される JSON</h2>
+  <pre class="file-preview" id="research-preview" aria-labelledby="research-preview-label" tabindex="0" hidden></pre>
+  <a class="button" id="research-download" hidden>プレビューの JSON を保存</a>
+</section>

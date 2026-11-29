@@ -1,0 +1,15 @@
+<details id="pot-management" class="disclosure pot-management">
+  <summary>鉢の管理</summary>
+  <p class="muted caption" id="archive-description"></p>
+  <button type="button" id="archive-pot" data-write></button>
+  <p class="muted caption" id="manage-busy" hidden>栽培を一時停止し、保存が終わってから操作できます。</p>
+  <details id="delete-options" class="disclosure">
+    <summary>完全に削除する</summary>
+    <button type="button" id="check-deletion" data-write>削除する内容を確認</button>
+    <div id="deletion-impact" role="status"></div>
+    <form id="delete-pot" class="form-stack" hidden>
+      <label class="check-label"><input type="checkbox" id="confirm-deletion" required>記録と保存点を削除することを確認しました</label>
+      <div><button type="submit" id="delete-permanently" class="danger" disabled>個体を完全に削除</button></div>
+    </form>
+  </details>
+</details>

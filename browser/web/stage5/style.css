@@ -1,0 +1,12 @@
+.archived-shelf { margin-top: 1rem; border-top: 1px solid var(--line); }
+.archived-shelf summary { color: var(--muted); font-size: .9rem; }
+.archived-shelf ul { list-style: none; padding: 0; margin: 0; }
+.archived-shelf li a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.pot-management { border-top: 1px solid var(--line); padding-top: .35rem; margin-top: .65rem; }
+.pot-management button { margin-top: .45rem; }
+#delete-options[open] { padding-top: .25rem; }
+#delete-options > summary { color: var(--muted); font-size: .9rem; }
+#deletion-impact:not(:empty) { margin: .75rem 0; font-size: .9rem; }
+#delete-pot .check-label { font-weight: 500; }
+button.danger { color: #713b30; border-color: #cfae9e; }
+button.danger:not(:disabled):hover { background: #f5eae2; }
