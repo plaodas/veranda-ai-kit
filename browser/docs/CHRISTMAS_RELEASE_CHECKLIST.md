@@ -1,12 +1,12 @@
 # クリスマスプレゼント公開チェック
 
-2026-11-30（JST） · **2 / 8 完了**。確認対象は `1.0.0-rc.2`。
+2026-11-30（JST） · **3 / 8 完了**。確認対象は `1.0.0-rc.2`。
 
 | 項目 | 状態と完了条件 |
 | --- | --- |
 | 素材別ライセンスの確定・承認 | **完了**。配布責任者が 2026-11-30（JST）に承認。素材台帳と RC に反映した。[素材台帳](ASSET_RIGHTS.md#確定したライセンス) |
 | 独立リポジトリの収録内容と再ビルドの確認 | **現 RC は完了**。独立履歴、ソース・ZIP の収録一覧、クリーンなソースからの同一生成を照合した。最終版を固定する際も同じ確認を行う。 |
-| GitHub Pagesでの実配信・通信確認 | **ローカル用ファイル準備済み、実配信待ち**。試験配信は依頼済み。GitHub 認証は確認できたが、独立 Kit のリモートが未設定で、同名リポジトリも確認できなかった。既存研究リポジトリは対象外。独立した配信先の確定後、実 URL で HTML のハッシュ、CSP、学習・保存時の通信を確認する。 |
+| GitHub Pagesでの実配信・通信確認 | **完了**。独立した公開リポジトリの試験ブランチから RC.2 を HTTPS で配信。HTML・SHA 台帳の一致と、配信先での Windows Chrome の通信確認が完了した。 |
 | Android ChromeでRC版の受入試験 | **待ち**。固定ハッシュの RC を実機で使い、端末情報・項目別結果を記録する。以前の段階4の報告は別版の記録として扱う。 |
 | iOS SafariでRC版の受入試験 | **待ち**。保存・再開・バックアップの書き出しと復元を含め、固定版の結果を記録する。 |
 | 第三者による初回操作・自由探索試験 | **待ち**。無介助の初回操作と自由探索を別々に記録する。探索の感想を合否に使わない。 |
@@ -35,6 +35,11 @@ Android、iOS、第三者試験の具体的な項目は [受入手順](ACCEPTANC
 - [Edge の RC 基本試験](../tests/results/edge-rc2.json) · [比較・選抜・育種](../tests/results/edge-compare-rc2.json) · [鉢の管理](../tests/results/edge-pots-rc2.json)
 
 ## GitHub Pages の試験配信
+
+2026-11-30（JST）に [独立した公開リポジトリ](https://github.com/plaodas/veranda-ai-kit) を作成した。配信元は `codex/pages-rc2` ブランチのルート。正式版のソース履歴とリリースの公開は受入結果確認後とする。[RC.2 試験ページ](https://plaodas.github.io/veranda-ai-kit/)
+
+- 実配信 HTTPS の HTML と SHA 台帳はローカルの固定候補とバイト単位で一致した。Pages ビルド状態は `built`。
+- Windows Chrome 158.0.8127.37 の隔離プロファイルで、配信先から読み込み、播種、10更新、56文字生成を確認した。オフラインを模擬した状態でバックアップ JSON を保存できた。DevTools で観測したアプリページの HTTP(S) リクエストは HTML 取得の GET 1件。Android・iOS の実機受入結果は別に記録する。
 
 ローカルの試験配信用フォルダは `browser/dist/rc.2/pages/`。固定 ZIP の HTML・告知・受入文書・SHA 台帳に空の `.nojekyll` を加えた。配信元にはこの固定 HTML を静的に置き、リポジトリ全体やバックアップ JSON を配信元に置かない。Pages はプランや設定により閲覧範囲が異なるため、RC を外部から閲覧できる状態にする前に試験配信の範囲を確認する。[GitHub Pages の配信元と可視性](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
