@@ -1,0 +1,43 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "url": "https://plaodas.github.io/veranda-ai-kit/rc.7/",
+  "sha256": "abc3866ae4fe8a44179c71cea2ad021ee7f172ffff8722c99d845df0c1a6b938",
+  "releaseCandidateVisible": true,
+  "firstVisitEntryPointsVisible": true,
+  "scopedLicenseNoticesVisible": true,
+  "csp": {
+    "refusedFetch": true,
+    "refusedInline": true,
+    "violations": [
+      "script-src-elem",
+      "connect-src"
+    ]
+  },
+  "documentResponses": [
+    [
+      "https://plaodas.github.io/veranda-ai-kit/rc.7/",
+      "Document",
+      200
+    ],
+    [
+      "https://plaodas.github.io/veranda-ai-kit/rc.7/",
+      "Document",
+      200
+    ]
+  ],
+  "httpRequestsIncludingBlockedProbe": [
+    [
+      "https://plaodas.github.io/veranda-ai-kit/rc.7/",
+      "GET"
+    ],
+    [
+      "https://plaodas.github.io/veranda-ai-kit/rc.7/",
+      "GET"
+    ]
+  ],
+  "updatesBeforeBackup": 10,
+  "generatedCharacters": 56,
+  "backupSavedWithOfflineEmulation": true,
+  "restoreIntoEmptyIndexedDBMatches": true,
+  "updatesAfterRestore": 20
+}

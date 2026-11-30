@@ -1,0 +1,21 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "sha256": "abc3866ae4fe8a44179c71cea2ad021ee7f172ffff8722c99d845df0c1a6b938",
+  "previousLibraryPreserved": true,
+  "legacyBackupVersions": [
+    1,
+    2
+  ],
+  "utf8Preview": true,
+  "backupV3Restored": true,
+  "resumedAt": 20,
+  "resumeWithOfflineEmulation": true,
+  "firstVisitTouchFlowAt320Px": true,
+  "hintsAndPreferenceVerified": true,
+  "explanationIsReadOnly": true,
+  "illustrationsFitAt320And390Px": true,
+  "parentAndGenerationVisible": true,
+  "anonymousLineageHidden": true,
+  "sharedBytesMatchPreview": true,
+  "documentOnlyHttpRequests": 3
+}
