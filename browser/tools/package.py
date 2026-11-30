@@ -6,8 +6,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist/rc.6"
-NAME = "Veranda-AI-Kit-1.0.0-rc.6-review"
+DIST = ROOT / "dist/rc.7"
+NAME = "Veranda-AI-Kit-1.0.0-rc.7-review"
 
 
 def main():
@@ -30,7 +30,7 @@ def main():
     archive_path = DIST / (NAME + ".zip")
     with ZipFile(archive_path, "w") as archive:
         for name, data in {**payloads, "SHA256SUMS.txt": hashes.encode()}.items():
-            info = ZipInfo(name, date_time=(2026, 11, 30, 0, 0, 0))
+            info = ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)

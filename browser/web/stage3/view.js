@@ -11,6 +11,10 @@ globalThis.verandaView = (() => {
     const newest = items => items.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
     const drafts = new Map();
     let lastRoute, lastRenderedRun, writable = false, updateMarkControls = () => {};
+    const firstStepsPreference = "veranda-first-steps-hidden";
+    let firstStepsHidden = false;
+    try { firstStepsHidden = localStorage.getItem(firstStepsPreference) === "1"; }
+    catch { /* Keep the default when the browser blocks preference storage. */ }
     const comparison = ASSETS.comparison ? createComparisonView({
         node, link, nameOf, runPath, newest, number, dateLabel, scientificConditions,
     }) : undefined;
@@ -80,7 +84,7 @@ globalThis.verandaView = (() => {
         });
         ui("individuals").replaceChildren(...(pots.length ? pots : [empty]));
         ui("plant-caption").hidden = !pots.length;
-        ui("new-link").textContent = hasIndividuals ? "新しい個体を播種" : "はじめての栽培";
+        ui("new-link").textContent = hasIndividuals ? "新しい個体を播種" : "種をまく";
         const latest = observations.find(obs => byId.has(obs.individualId));
         ui("glimpse").hidden = !latest;
         if (latest) {
@@ -103,7 +107,7 @@ globalThis.verandaView = (() => {
         panel.replaceChildren();
         updateMarkControls = () => {};
         if (!obs) {
-            panel.append(node("p", "muted", "「文章を生成」を押すと、この個体の観察がここに残ります。学習前の状態でも生成できます。"));
+            panel.append(node("p", "muted", "まだ観察はありません。"));
             return;
         }
         if (requestedObs && requestedObs !== obs.id) panel.append(node("p", "muted", "指定された観察は見つかりませんでした。"));
@@ -424,12 +428,53 @@ globalThis.verandaView = (() => {
         lastRoute = routeKey;
     }
 
+    function displayFirstSteps() {
+        for (const hint of document.querySelectorAll("[data-first-step]")) {
+            hint.hidden = firstStepsHidden || !hint.textContent;
+        }
+        for (const toggle of document.querySelectorAll("[data-first-steps-toggle]")) {
+            toggle.textContent = firstStepsHidden ? "補助説明を表示" : "補助説明を隠す";
+            toggle.setAttribute("aria-expanded", String(!firstStepsHidden));
+        }
+    }
+
+    function updateFirstSteps() {
+        const individual = current?.individual;
+        const compatible = individual?.conditions.engine === ASSETS.implementation &&
+            Object.hasOwn(ASSETS.profiles, individual.profile);
+        const step = individual?.latestStep;
+        const observed = current?.observations.some(point => point.step === step);
+        let cultivation = "", observation = "";
+        if (compatible) {
+            if (training) cultivation = "途中で止めたいときは「一時停止」を押せます。";
+            else if (step === 0) cultivation = "「栽培を始める」を押すと、選んだ文章で学習します。初めは10更新で試せます。";
+            else if (step < individual.conditions.limit) cultivation = "もう少し育てたいときは、保存したところから栽培を再開できます。";
+            if (observed) observation = step === 0 ? "いまの文章は学習前のものです。学習後にも生成すると、読み比べられます。" :
+                "気づいたことは日誌に残せます。一節だけ残したいときは、観察のしおりを使えます。";
+            else observation = step === 0 ? "「文章を生成」で、学習前にどんな文をつくるか観察できます。" :
+                "「文章を生成」で、いまの学習状態でつくった文を読めます。生成した文はここに残ります。";
+        }
+        ui("cultivation-hint").textContent = cultivation;
+        ui("observation-hint").textContent = observation;
+        displayFirstSteps();
+    }
+
+    for (const toggle of document.querySelectorAll("[data-first-steps-toggle]")) {
+        toggle.onclick = () => {
+            firstStepsHidden = !firstStepsHidden;
+            try { localStorage.setItem(firstStepsPreference, firstStepsHidden ? "1" : "0"); }
+            catch { /* The control still works while this page stays open. */ }
+            displayFirstSteps();
+        };
+    }
+
     function controls(canWrite) {
         writable = canWrite;
         for (const button of document.querySelectorAll("[data-write]")) button.disabled = !writable;
         ui("pause").hidden = !training;
         ui("train").hidden = training;
         if (training) ui("individual-state").textContent = "栽培中";
+        updateFirstSteps();
         updateMarkControls();
         potManagement?.controls(writable);
     }

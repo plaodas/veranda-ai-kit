@@ -19,6 +19,18 @@
 
 .growing-guide-link { margin-bottom: .75rem; }
 
+.hero-actions, .growing-links {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .85rem;
+}
+.hero-actions { margin-top: 1.1rem; }
+.hero .hero-actions .button { margin: 0; }
+.first-steps-tools { display: flex; justify-content: flex-end; margin-bottom: .35rem; }
+.first-steps-tools .quiet { text-decoration: underline; text-underline-offset: .2em; }
+.first-step-hint {
+    color: var(--muted); font-size: .9rem; border-inline-start: 2px solid #a0af93; padding-inline-start: .7rem;
+}
+.cultivation .first-step-hint, .observation-section .first-step-hint { margin-bottom: .7rem; }
+
 .growing-step {
     display: grid; grid-template-columns: clamp(3.4rem, 17vw, 5rem) minmax(0, 1fr);
     column-gap: clamp(.7rem, 3vw, 1.35rem); align-items: start;

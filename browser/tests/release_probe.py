@@ -25,7 +25,81 @@ def view(js, path, selector):
     """)
 
 
+def check_first_visit(browser, origin, candidate, root):
+    with browser_page(browser, "about:blank", root) as (command, js):
+        command("Emulation.setDeviceMetricsOverride", {
+            "width": 320, "height": 844, "deviceScaleFactor": 1, "mobile": True,
+        })
+        command("Emulation.setTouchEmulationEnabled", {"enabled": True})
+        command("Page.navigate", {"url": origin + "/" + candidate.name})
+
+        def tap(selector):
+            point = js(f"""
+                const button = document.querySelector({json.dumps(selector)});
+                await until(() => button.checkVisibility() && !button.disabled);
+                button.scrollIntoView({{block: "center"}});
+                const bounds = button.getBoundingClientRect();
+                if (bounds.height < 44 || document.documentElement.scrollWidth > innerWidth) {{
+                    throw new Error("The control does not fit at 320 CSS px.");
+                }}
+                return {{x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2}};
+            """)
+            command("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [point]})
+            command("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+
+        js("await until(() => control('refresh')?.disabled === false && !busy);")
+        assert js("return (await listIndividuals(db)).length === 0 && !training && !activeEngine;")
+        tap("#new-link")
+        js("await until(() => control('sowing-hint').checkVisibility() && !busy);")
+        tap("#new [data-first-steps-toggle]")
+        js("await until(() => control('sowing-hint').hidden);")
+        command("Page.reload")
+        js("await until(() => !control('sow').disabled && !busy);")
+        assert js("""
+            return location.hash === '#new' && control('sowing-hint').hidden &&
+                control('new').querySelector('[data-first-steps-toggle]').getAttribute('aria-expanded') === 'false';
+        """)
+        tap("#new [data-first-steps-toggle]")
+        js("await until(() => control('sowing-hint').checkVisibility());")
+        tap("#sow")
+        js("await until(() => control('cultivation-hint').checkVisibility() && current && !busy);")
+        assert js("""
+            return current.individual.latestStep === 0 && current.observations.length === 0 &&
+                !training && !activeEngine && control('observation-hint').textContent.includes('学習前');
+        """)
+        tap("#details [data-first-steps-toggle]")
+        js("await until(() => control('cultivation-hint').hidden && control('observation-hint').hidden);")
+        tap("#details [data-first-steps-toggle]")
+        tap("#train")
+        js("await until(() => current.individual.latestStep === 10 && !busy);")
+        assert js("""
+            return !training && !activeEngine && current.observations.length === 0 &&
+                control('observation-hint').checkVisibility() &&
+                control('observation-hint').textContent.includes('いまの学習状態');
+        """)
+        tap("#observe")
+        js("await until(() => control('observation-text')?.value && !busy);")
+        assert js("""
+            return current.observations.length === 1 && current.observations[0].step === 10 &&
+                control('observation-hint').textContent.includes('日誌');
+        """)
+        tap('#details > a[href="#home"]')
+        js("await until(() => !control('home').hidden && !busy);")
+        before = js("return canonicalJSON(await readArchive(db));")
+        tap("#first-visit")
+        js("await until(() => !control('growing').hidden && !busy);")
+        assert js("""
+            return control('growing').querySelector('h1').textContent === '人工知能を育てるということ' &&
+                !training && !activeEngine;
+        """)
+        assert js("return canonicalJSON(await readArchive(db));") == before
+        tap('#growing a[href="#home"]')
+        js("await until(() => !control('home').hidden && !busy);")
+
+
 def check(browser, origin, root, candidate, legacy):
+    with TemporaryDirectory(ignore_cleanup_errors=True) as first_visit:
+        check_first_visit(browser, origin, candidate, Path(first_visit))
     downloads = root / "files"
     downloads.mkdir()
     fixture = root / "素材.txt"
@@ -78,7 +152,7 @@ def check(browser, origin, root, candidate, legacy):
             previous = 2
         url = origin + "/" + candidate.name
         command("Page.navigate", {"url": url})
-        js("await until(() => control('refresh')?.disabled === false && ASSETS.build === '1.0.0-rc.6');")
+        js("await until(() => control('refresh')?.disabled === false && ASSETS.build === '1.0.0-rc.7');")
         assert js("return (await listIndividuals(db)).length;") == previous
         for version, saved_json in enumerate(vintage, 1):
             assert js(f"""
@@ -246,6 +320,7 @@ def check(browser, origin, root, candidate, legacy):
                 "previousLibraryPreserved": bool(legacy), "legacyBackupVersions": list(range(1, len(vintage) + 1)),
                 "utf8Preview": True, "backupV3Restored": True,
                 "resumedAt": 20, "resumeWithOfflineEmulation": True,
+                "firstVisitTouchFlowAt320Px": True, "hintsAndPreferenceVerified": True,
                 "explanationIsReadOnly": True, "illustrationsFitAt320And390Px": True,
                 "parentAndGenerationVisible": True, "anonymousLineageHidden": True,
                 "sharedBytesMatchPreview": True, "documentOnlyHttpRequests": len(requests)}

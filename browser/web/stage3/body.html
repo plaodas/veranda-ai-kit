@@ -19,8 +19,11 @@
     <section class="hero" aria-labelledby="home-heading">
       <div class="hero-copy">
         <h1 id="home-heading" tabindex="-1">ベランダ</h1>
-        <p>小さな言語モデルを育て、<br>そこに現れた言葉を観察する場所。</p>
-        <a class="button primary" id="new-link" href="#new">はじめての栽培</a>
+        <p>小さな人工知能を文章で育てる場所です。<br>学習の前と後にどんな文をつくるか、読み比べられます。</p>
+        <div class="hero-actions">
+          <a class="button primary" id="new-link" href="#new">種をまく</a>
+          <a class="button" id="first-visit" href="#growing">初めての方へ</a>
+        </div>
       </div>
     </section>
     <div class="home-grid">
@@ -49,8 +52,11 @@
   <section id="new" data-view hidden>
     <a class="back" href="#home">← ベランダ</a>
     <h1 tabindex="-1">新しい個体を播種</h1>
+    <div class="first-steps-tools">
+      <button class="quiet" type="button" data-first-steps-toggle aria-controls="sowing-hint" aria-expanded="true">補助説明を隠す</button>
+    </div>
     <form id="create" class="sheet form-stack">
-      <p>種をまくと、学習前の状態を保存します。</p>
+      <p class="first-step-hint" id="sowing-hint" data-first-step>「播種する」で、学習前の人工知能をひとつ作ります。名前は空欄でも進めます。</p>
       <label for="name">個体の名前（任意）</label>
       <input id="name" maxlength="80" autocomplete="off" placeholder="あとから名前をつける">
       <details class="disclosure">
@@ -74,9 +80,13 @@
         <p class="muted individual-lineage" id="individual-lineage" hidden></p>
       </div>
     </div>
+    <div class="first-steps-tools">
+      <button class="quiet" type="button" data-first-steps-toggle aria-controls="cultivation-hint observation-hint" aria-expanded="true">補助説明を隠す</button>
+    </div>
     <div class="individual-layout">
       <section class="sheet cultivation" aria-labelledby="cultivation-heading">
         <h2 id="cultivation-heading">栽培</h2>
+        <p class="first-step-hint" id="cultivation-hint" data-first-step hidden></p>
         <p id="save-position" class="muted"></p>
         <progress id="growth" aria-labelledby="save-position" value="0" max="50"></progress>
         <div class="actions">
@@ -97,6 +107,7 @@
         <div class="section-title"><h2 id="observation-heading" tabindex="-1">観察</h2>
           <button type="button" id="observe" disabled>文章を生成</button>
         </div>
+        <p class="first-step-hint" id="observation-hint" data-first-step hidden></p>
         <div id="observations"></div>
       </section>
     </div>
