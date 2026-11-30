@@ -19,6 +19,7 @@ browser/README.md
 browser/THIRD_PARTY_NOTICES.md
 browser/docs/ACCEPTANCE.md
 browser/docs/ASSET_RIGHTS.md
+browser/docs/CHRISTMAS_RELEASE_CHECKLIST.md
 browser/docs/CONTENTS.md
 browser/docs/FREE_RESEARCH_NOTEBOOK.md
 browser/docs/RELEASE_STATUS.md
@@ -40,8 +41,14 @@ browser/src/lib.rs
 browser/src/ops.rs
 browser/tests/browser_session.py
 browser/tests/release_probe.py
+browser/tests/results/chrome-compare-rc2.json
+browser/tests/results/chrome-pots-rc2.json
 browser/tests/results/chrome-rc1.json
+browser/tests/results/chrome-rc2.json
+browser/tests/results/edge-compare-rc2.json
+browser/tests/results/edge-pots-rc2.json
 browser/tests/results/edge-rc1.json
+browser/tests/results/edge-rc2.json
 browser/tools/build.py
 browser/tools/package.py
 browser/tools/synthetic.py

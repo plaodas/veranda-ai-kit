@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "browser": "Chrome/158.0.8127.37",
+  "anonymousPanelOnly": true,
+  "parentUnchanged": true,
+  "retainedOldBackup": true,
+  "childStartedAt": 0,
+  "childTrainedTo": 10,
+  "modelSeeds": {
+    "differentSeeds": true,
+    "differentInitial": true,
+    "differentText": true,
+    "reproducible": true,
+    "passesBackup": true
+  },
+  "sha256": "3d5a915df32ac91e2b084b6b67601c7550e7219e6ffa236aa7666829ed3972cd"
+}

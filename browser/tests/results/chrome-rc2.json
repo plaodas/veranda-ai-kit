@@ -1,0 +1,15 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "sha256": "3d5a915df32ac91e2b084b6b67601c7550e7219e6ffa236aa7666829ed3972cd",
+  "previousLibraryPreserved": true,
+  "legacyBackupVersions": [
+    1,
+    2
+  ],
+  "utf8Preview": true,
+  "backupV3Restored": true,
+  "resumedAt": 20,
+  "resumeWithOfflineEmulation": true,
+  "sharedBytesMatchPreview": true,
+  "documentOnlyHttpRequests": 3
+}

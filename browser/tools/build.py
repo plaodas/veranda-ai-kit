@@ -34,7 +34,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wasm", type=Path,
                         default=ROOT / "target/wasm32-unknown-unknown/release/veranda_seed_poc.wasm")
-    parser.add_argument("--output", type=Path, default=ROOT / "dist/index.html")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/rc.2/index.html")
     args = parser.parse_args()
     wasm = args.wasm.read_bytes()
     checkpoint = read(WEB / "checkpoint.js")
@@ -42,15 +42,15 @@ def main():
     stage4, release = WEB / "stage4", WEB / "release"
     worker = runtime_worker(reference, read(stage4 / "initialize.worker.js"))
     assets = {
-        "build": "1.0.0-rc.1", "comparison": True, "potManagement": True,
+        "build": "1.0.0-rc.2", "comparison": True, "potManagement": True,
         "implementation": hashlib.sha256(wasm + (checkpoint + "\n" + reference).encode()).hexdigest(),
         "wasm": base64.b64encode(wasm).decode("ascii"), "worker": checkpoint + "\n" + worker,
         "notebook": read(ROOT / "docs/FREE_RESEARCH_NOTEBOOK.md"),
         "profiles": {
             "short": {"source": read(WEB / "starter.txt"), "context": 24, "batch": 8, "target": 50,
-                      "data": {"origin": "Veranda AI Kit web/starter.txt", "license": "公開条件確認中"}},
+                      "data": {"origin": "Veranda AI Kit web/starter.txt", "license": "CC0-1.0"}},
             "long": {"source": synthetic_text(), "context": 64, "batch": 8, "target": 5000,
-                     "data": {"origin": "tools/synthetic.py", "license": "公開条件確認中"}},
+                     "data": {"origin": "tools/synthetic.py", "license": "CC0-1.0"}},
         },
     }
     javascript = ("stage2/storage.js", "release/text.js", "stage2/engine.js", "stage2/backup.js",
@@ -82,7 +82,9 @@ def main():
     policy = ("default-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; "
               f"style-src '{digest(style)}'; script-src '{digest(script)}' 'wasm-unsafe-eval'; "
               "img-src data:; worker-src blob:;")
-    html = ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8">\n'
+    license_text = read(ROOT.parent / 'LICENSE')
+    html = ('<!doctype html>\n' + f'<!-- Program license\n{license_text}-->\n'
+            '<html lang="ja"><head><meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n'
             '<meta name="referrer" content="no-referrer">\n'

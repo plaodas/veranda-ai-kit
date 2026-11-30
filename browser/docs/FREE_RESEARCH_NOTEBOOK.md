@@ -1,5 +1,7 @@
 # 自由研究帳
 
+© 2026 Veranda AI contributors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（改変した場合はその旨を表示してください。）
+
 いま残しておきたいことだけ、好きな順番で。不要な欄はそのまま空けておけます。
 
 ## 気になった言葉や出来事
