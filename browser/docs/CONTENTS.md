@@ -42,10 +42,12 @@ browser/src/ops.rs
 browser/tests/browser_session.py
 browser/tests/release_probe.py
 browser/tests/results/chrome-compare-rc2.json
+browser/tests/results/chrome-pages-rc3.json
 browser/tests/results/chrome-pots-rc2.json
 browser/tests/results/chrome-rc1.json
 browser/tests/results/chrome-rc2.json
 browser/tests/results/edge-compare-rc2.json
+browser/tests/results/edge-pages-rc3.json
 browser/tests/results/edge-pots-rc2.json
 browser/tests/results/edge-rc1.json
 browser/tests/results/edge-rc2.json

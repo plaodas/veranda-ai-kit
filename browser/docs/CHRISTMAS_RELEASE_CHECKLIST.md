@@ -1,12 +1,12 @@
 # クリスマスプレゼント公開チェック
 
-2026-11-30（JST） · **3 / 8 完了**。確認対象は `1.0.0-rc.2`。
+2026-11-30（JST） · **3 / 8 完了**。確認対象は `1.0.0-rc.3`。
 
 | 項目 | 状態と完了条件 |
 | --- | --- |
 | 素材別ライセンスの確定・承認 | **完了**。配布責任者が 2026-11-30（JST）に承認。素材台帳と RC に反映した。[素材台帳](ASSET_RIGHTS.md#確定したライセンス) |
 | 独立リポジトリの収録内容と再ビルドの確認 | **現 RC は完了**。独立履歴、ソース・ZIP の収録一覧、クリーンなソースからの同一生成を照合した。最終版を固定する際も同じ確認を行う。 |
-| GitHub Pagesでの実配信・通信確認 | **完了**。独立した公開リポジトリの試験ブランチから RC.2 を HTTPS で配信。HTML・SHA 台帳の一致と、配信先での Windows Chrome の通信確認が完了した。 |
+| GitHub Pagesでの実配信・通信確認 | **完了**。RC.3 を HTTPS で配信し、実 URL のハッシュ、CSP、通信、栽培、保存・復元を Windows Chrome と Edge で確認した。 |
 | Android ChromeでRC版の受入試験 | **待ち**。固定ハッシュの RC を実機で使い、端末情報・項目別結果を記録する。以前の段階4の報告は別版の記録として扱う。 |
 | iOS SafariでRC版の受入試験 | **待ち**。保存・再開・バックアップの書き出しと復元を含め、固定版の結果を記録する。 |
 | 第三者による初回操作・自由探索試験 | **待ち**。無介助の初回操作と自由探索を別々に記録する。探索の感想を合否に使わない。 |
@@ -34,9 +34,20 @@ Android、iOS、第三者試験の具体的な項目は [受入手順](ACCEPTANC
 - [Chrome の RC 基本試験](../tests/results/chrome-rc2.json) · [比較・選抜・育種](../tests/results/chrome-compare-rc2.json) · [鉢の管理](../tests/results/chrome-pots-rc2.json)
 - [Edge の RC 基本試験](../tests/results/edge-rc2.json) · [比較・選抜・育種](../tests/results/edge-compare-rc2.json) · [鉢の管理](../tests/results/edge-pots-rc2.json)
 
-## GitHub Pages の試験配信
+## RC.3 の実配信と検証結果
 
-2026-11-30（JST）に [独立した公開リポジトリ](https://github.com/plaodas/veranda-ai-kit) を作成した。配信元は `codex/pages-rc2` ブランチのルート。正式版のソース履歴とリリースの公開は受入結果確認後とする。[RC.2 試験ページ](https://plaodas.github.io/veranda-ai-kit/)
+2026-11-30（JST）。GitHub の README、配布 ZIP の案内、アプリ上部に「正式公開前のリリース候補」と表示した。[GitHub の README](https://github.com/plaodas/veranda-ai-kit) · [実機試験ページ](https://plaodas.github.io/veranda-ai-kit/)
+
+- 配信ブランチは `codex/pages-rc2`、配信コミットは `14c9aa8eae98468e4c274af30ebad34d1b9db205`。Pages のビルド状態は `built`。
+- 実 URL の HTML と SHA 台帳はローカルの RC.3 とバイト単位で一致。HTML SHA-256 `bde8e30559451fb9916a738cda7795da755b81d25c7b6636386d86d5c6c3005d`、配布 ZIP SHA-256 `edb5f754c23f136236374e391d721f778a54760c5c30f200c3593ef38dc1297f`。
+- Windows Chrome 158 と Edge 158 の隔離環境で、CSP が同一オリジンへの試験用 fetch と許可されていないインラインスクリプトを拒否した。通常の栽培・保存処理で DevTools に観測された HTTP(S) 応答は初回取得と再読込の HTML 2件。
+- 双方で播種、10更新、56文字生成、オフラインを模擬したバックアップ書き出しを確認。空にした試験用 IndexedDB に読み込み、全保存内容が一致し、20更新まで再開した。[Chrome 記録](../tests/results/chrome-pages-rc3.json) · [Edge 記録](../tests/results/edge-pages-rc3.json)
+
+Android・iOS の実機受入と初見第三者試験は未実施。正式公開の承認は保留。
+
+## RC.2 の GitHub Pages 配信記録
+
+2026-11-30（JST）に [独立した公開リポジトリ](https://github.com/plaodas/veranda-ai-kit) を作成した。配信元は `codex/pages-rc2` ブランチのルート。正式版のソース履歴とリリースの公開は受入結果確認後とする。[現在の試験ページ](https://plaodas.github.io/veranda-ai-kit/)
 
 - 実配信 HTTPS の HTML と SHA 台帳はローカルの固定候補とバイト単位で一致した。Pages ビルド状態は `built`。
 - Windows Chrome 158.0.8127.37 の隔離プロファイルで、配信先から読み込み、播種、10更新、56文字生成を確認した。オフラインを模擬した状態でバックアップ JSON を保存できた。DevTools で観測したアプリページの HTTP(S) リクエストは HTML 取得の GET 1件。Android・iOS の実機受入結果は別に記録する。
