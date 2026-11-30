@@ -1,0 +1,19 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "sha256": "b760ead3c972c064f1f25a1a58674165ab71c8b8e77f59c68886aeb97022c959",
+  "previousLibraryPreserved": true,
+  "legacyBackupVersions": [
+    1,
+    2
+  ],
+  "utf8Preview": true,
+  "backupV3Restored": true,
+  "resumedAt": 20,
+  "resumeWithOfflineEmulation": true,
+  "explanationIsReadOnly": true,
+  "illustrationsFitAt320And390Px": true,
+  "parentAndGenerationVisible": true,
+  "anonymousLineageHidden": true,
+  "sharedBytesMatchPreview": true,
+  "documentOnlyHttpRequests": 3
+}

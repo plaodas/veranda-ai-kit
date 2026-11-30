@@ -18,3 +18,46 @@
 .growing-steps p { max-width: 62ch; }
 
 .growing-guide-link { margin-bottom: .75rem; }
+
+.growing-step {
+    display: grid; grid-template-columns: clamp(3.4rem, 17vw, 5rem) minmax(0, 1fr);
+    column-gap: clamp(.7rem, 3vw, 1.35rem); align-items: start;
+}
+.growing-step h2, .growing-step p { grid-column: 2; }
+.growing-art {
+    position: relative; grid-area: 1 / 1 / span 2; width: 100%; height: 3.9rem;
+    border-radius: .65rem; background: #f1f0e4;
+}
+.growing-art .plant {
+    position: absolute; bottom: .5rem; left: 50%; margin: 0;
+    transform: translateX(-50%) scale(.86); transform-origin: center bottom;
+}
+.growing-art--seed .plant::after {
+    content: ""; position: absolute; left: 19px; bottom: 19px; width: 8px; height: 5px;
+    background: #b49761; border-radius: 60% 50%; transform: rotate(-18deg);
+}
+.growing-art--observe .plant { left: 42%; }
+.growing-lens {
+    position: absolute; bottom: 1.5rem; right: 13%; width: 16px; height: 16px;
+    border: 2px solid #54725b; border-radius: 50%; background: #fffdfa94;
+}
+.growing-lens::after {
+    content: ""; position: absolute; width: 8px; height: 2px; background: #54725b;
+    right: -6px; bottom: -3px; transform: rotate(47deg); border-radius: 1px;
+}
+.growing-note {
+    position: absolute; left: 28%; bottom: 1.05rem; width: 21px; height: 27px;
+    border: 1px solid #afaa93; border-radius: 3px;
+    background: repeating-linear-gradient(to bottom, #b5bdad 0 1px, transparent 1px 5px) center 8px / 11px 11px no-repeat, #fffdf3;
+    transform: translateX(-30%) rotate(-12deg);
+}
+.growing-note + .growing-note { left: 70%; transform: translateX(-72%) rotate(10deg); }
+.growing-art--breed .plant { left: 27%; transform: translateX(-50%) scale(.65); }
+.growing-art--breed .plant:last-child { left: 75%; }
+.growing-arrow {
+    position: absolute; left: 44%; bottom: 1rem; width: 11%; height: 1px; background: #957d54;
+}
+.growing-arrow::after {
+    content: ""; position: absolute; right: 0; top: -2px; width: 5px; height: 5px;
+    border: solid #957d54; border-width: 1px 1px 0 0; transform: rotate(45deg);
+}

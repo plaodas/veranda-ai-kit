@@ -3,23 +3,28 @@
   <h1 tabindex="-1">人工知能を育てるということ</h1>
   <p class="growing-intro">ベランダで育てるのは、小さな文字の予測モデルです。庭仕事になぞらえて、モデルにどんな変化が起きるかを見ていきます。</p>
   <div class="growing-steps">
-    <section class="sheet">
+    <section class="sheet growing-step">
+      <span class="growing-art growing-art--seed" aria-hidden="true"><span class="plant"></span></span>
       <h2>播種する</h2>
       <p>鉢に種をまくように、学習を始める前のモデルを用意します。モデルは、次に来そうな文字を決めるために、たくさんの小さな数値を使います。播種では、その数値に出発点を与えます。同じ初期化シード（出発点を決める番号）と条件を使えば、同じ状態から始められます。</p>
     </section>
-    <section class="sheet">
+    <section class="sheet growing-step">
+      <span class="growing-art growing-art--grow" aria-hidden="true"><span class="plant"><i class="stem"></i></span></span>
       <h2>栽培する</h2>
       <p>モデルに学習テキストの一部を見せ、次の文字を予測させます。実際の文字と予測を比べ、ずれが小さくなるように内部の数値を少しずつ調整します。肥料を与えるという比喩では、学習テキストが調整の手がかりにあたります。更新数は、この調整を行った回数です。</p>
     </section>
-    <section class="sheet">
+    <section class="sheet growing-step">
+      <span class="growing-art growing-art--observe" aria-hidden="true"><span class="plant"><i class="stem"></i></span><span class="growing-lens"></span></span>
       <h2>観察する</h2>
       <p>ある時点のモデルに次の文字を一つずつ選ばせ、つないだ文章を読みます。文章の断片から、違いを感じた箇所や自分が面白いと思ったことを記録できます。同じ条件で学習前と後を読み比べると、どこが変わったかを観察しやすくなります。</p>
     </section>
-    <section class="sheet">
+    <section class="sheet growing-step">
+      <span class="growing-art growing-art--select" aria-hidden="true"><span class="growing-note"></span><span class="growing-note"></span></span>
       <h2>選抜する</h2>
       <p>複数の観察を読み比べ、研究の問いに沿って、さらに調べたい候補を選びます。たとえば、文字の繰り返し方を調べるなら、繰り返しの違いが気になった候補を選べます。選ぶ基準は観察者が決めます。同率や「選抜なし」も記録できます。</p>
     </section>
-    <section class="sheet">
+    <section class="sheet growing-step">
+      <span class="growing-art growing-art--breed" aria-hidden="true"><span class="plant"><i class="stem"></i></span><span class="growing-arrow"></span><span class="plant"><i class="stem"></i></span></span>
       <h2>育種する</h2>
       <p>親の観察時点に保存された数値をコピーし、子の出発点にします。親はそのまま残り、子だけをさらに学習させられます。このキットでいう「世代」は、保存された状態を何回受け継いだかを辿るための番号です。親を持たない個体を第1世代と数えます。</p>
     </section>

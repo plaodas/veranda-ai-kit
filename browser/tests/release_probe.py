@@ -78,7 +78,7 @@ def check(browser, origin, root, candidate, legacy):
             previous = 2
         url = origin + "/" + candidate.name
         command("Page.navigate", {"url": url})
-        js("await until(() => control('refresh')?.disabled === false && ASSETS.build === '1.0.0-rc.4');")
+        js("await until(() => control('refresh')?.disabled === false && ASSETS.build === '1.0.0-rc.5');")
         assert js("return (await listIndividuals(db)).length;") == previous
         for version, saved_json in enumerate(vintage, 1):
             assert js(f"""
@@ -94,6 +94,19 @@ def check(browser, origin, root, candidate, legacy):
                 control('growing').querySelectorAll('h2').length === 5 &&
                 !training && !activeEngine && canonicalJSON(await readArchive(db)) === before;
         """)
+        for width in (320, 390):
+            command("Emulation.setDeviceMetricsOverride", {
+                "width": width, "height": 844, "deviceScaleFactor": 1, "mobile": True,
+            })
+            assert js("""
+                const cards = [...control('growing').querySelectorAll('.growing-step')];
+                return cards.length === 5 && document.documentElement.scrollWidth <= innerWidth &&
+                    cards.every(card => {
+                        const art = card.querySelector('.growing-art');
+                        return art?.getAttribute('aria-hidden') === 'true' && art.checkVisibility() &&
+                            art.getBoundingClientRect().right < card.querySelector('h2').getBoundingClientRect().left;
+                    });
+            """), width
         view(js, "#guide", "#notebook-download")
         assert js("return control('notebook-preview').textContent.includes('## 自由欄');")
         js("control('notebook-download').click();")
@@ -233,7 +246,8 @@ def check(browser, origin, root, candidate, legacy):
                 "previousLibraryPreserved": bool(legacy), "legacyBackupVersions": list(range(1, len(vintage) + 1)),
                 "utf8Preview": True, "backupV3Restored": True,
                 "resumedAt": 20, "resumeWithOfflineEmulation": True,
-                "explanationIsReadOnly": True, "parentAndGenerationVisible": True, "anonymousLineageHidden": True,
+                "explanationIsReadOnly": True, "illustrationsFitAt320And390Px": True,
+                "parentAndGenerationVisible": True, "anonymousLineageHidden": True,
                 "sharedBytesMatchPreview": True, "documentOnlyHttpRequests": len(requests)}
 
 

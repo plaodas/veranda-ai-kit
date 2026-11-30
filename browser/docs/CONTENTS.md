@@ -49,6 +49,7 @@ browser/tests/results/chrome-pots-rc4.json
 browser/tests/results/chrome-rc1.json
 browser/tests/results/chrome-rc2.json
 browser/tests/results/chrome-rc4.json
+browser/tests/results/chrome-rc5.json
 browser/tests/results/edge-compare-rc2.json
 browser/tests/results/edge-compare-rc4.json
 browser/tests/results/edge-pages-rc3.json
@@ -57,6 +58,7 @@ browser/tests/results/edge-pots-rc4.json
 browser/tests/results/edge-rc1.json
 browser/tests/results/edge-rc2.json
 browser/tests/results/edge-rc4.json
+browser/tests/results/edge-rc5.json
 browser/tools/build.py
 browser/tools/package.py
 browser/tools/synthetic.py
