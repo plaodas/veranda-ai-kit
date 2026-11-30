@@ -9,7 +9,8 @@
 | 対象 | 確定ライセンス | 適用範囲・表示 |
 | --- | --- | --- |
 | 自作プログラム・ビルド・テスト | MIT | 自作ソースと合成コーパス生成器に適用。既存の著作権表示と許諾文を同梱する。[MIT 原文](https://opensource.org/license/mit) |
-| 栽培指南書・自由研究帳 | CC BY 4.0 | 画面内の指南書本文と配布する空欄テンプレートを対象にする。表示名は「Veranda AI contributors」。ライセンスへのリンクと改変表示の案内を添える。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 栽培指南書・自由研究帳・解説「人工知能を育てるということ」の本文 | CC BY 4.0 | 画面内の指南書と解説の本文、配布する空欄テンプレートが対象。表示名は「Veranda AI contributors」。ライセンスへのリンクと改変表示の案内を添える。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 解説の挿絵を構成する自作 HTML・CSS | MIT | 自作のマークアップと描画スタイルが対象。既存の鉢のスタイルを含む。[Kit の MIT 文面](../../LICENSE) |
 | 初回用短編「窓辺の断片」 | CC0 1.0 | ブラウザ版と Python 参照版で共通の同一本文を対象とする。出典と識別ハッシュを台帳に残す。[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | 合成学習コーパス | CC0 1.0 | 台帳で特定する生成結果が対象。生成器のソースには MIT を適用する。[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | ベランダ背景画像 | CC0 1.0 | 公開履歴に含まれる元 PNG と、ブラウザに同梱する WebP の両方を対象とする。生成・変換の来歴を台帳に残す。[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -26,6 +27,8 @@ CC0 の３素材は帰属表示を利用条件に加えず、来歴を辿れる�
 | 長時間用合成コーパス | `tools/synthetic.py` が生成。生成結果の SHA-256 `dce1ad26e532e651067824bf1fc1a1295705f21941562cb7ee81442283c1dfad`。既存研究の入力テキストは使わない。 | この生成結果を CC0 1.0 とする。配布責任者承認済み（2026-11-30 JST） |
 | ベランダ背景 `web/stage3/veranda.webp` | 利用承認済みの imagegen 画像。独立 Kit の `veranda_kit/static/veranda.png`（上記コミット、SHA-256 `e2080245937e8cfcff341da7e6247025442aa75b2bfe80b097250793d6682d2c`）を同寸の WebP に変換。WebP の SHA-256 `f3d795813fdc8990331bdb24b43d2d2f5e1672928628c329ed0252f4a3797e74`。 | 元 PNG と WebP を CC0 1.0 とする。配布責任者承認済み（2026-11-30 JST） |
 | 栽培指南書・自由研究帳などの文書 | 本候補用の説明・空欄テンプレート。表示には端末のシステムフォントを利用。 | 本文とテンプレートを CC BY 4.0 とし、Veranda AI contributors の表示を添える。第三者の図・フォントファイルを同梱しない。配布責任者承認済み（2026-11-30 JST） |
+| 解説「人工知能を育てるということ」の本文 | `web/release/growing.html`。RC.4（`9028d5b`）で追加した表題・導入・5項目の見出しと本文・結び。 | CC BY 4.0。解説ページと栽培指南書に表示。配布責任者承認済み（2026-11-30 JST） |
+| 解説の挿絵 | RC.5（`fecef1b`）で追加した `web/release/growing.html` の `.growing-art` 要素と、`web/release/style.css` の描画規則。既存の `web/stage3/style.css` の鉢・芽の描画を利用。 | 自作 HTML・CSS は MIT。解説ページと栽培指南書に表示し、HTML 内のコメントと同梱 `LICENSE` に許諾文を保持。配布責任者承認済み（2026-11-30 JST） |
 | Wasm と標準ライブラリ告知 | Rust 1.88.0、本プロジェクトのソースと対象標準ライブラリからビルド。Wasm SHA-256 `7ea0b60900657253d714808785bb16fb6e1313d14c44eeb514af6dd90339982e`。 | [第三者告知](../THIRD_PARTY_NOTICES.md) と原文を候補に同梱した。配布責任者が既存条件の維持を承認（2026-11-30 JST） |
 
 素材の出典は [Kit の来歴](../../PROVENANCE.md) も参照。取り込み用の試験テキストは自動試験の中でその場で生成する。配布 HTML に研究リポジトリの学習データ、既存の学習済み重み、選抜資料、実験記録は含めない。
