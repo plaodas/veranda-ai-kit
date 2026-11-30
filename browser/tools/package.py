@@ -6,8 +6,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist/rc.2"
-NAME = "Veranda-AI-Kit-1.0.0-rc.2-review"
+DIST = ROOT / "dist/rc.3"
+NAME = "Veranda-AI-Kit-1.0.0-rc.3-review"
 
 
 def main():

@@ -1,6 +1,6 @@
 # 同一配布候補による受入手順
 
-候補 `1.0.0-rc.2` の ZIP と同梱の `SHA256SUMS.txt` を照合し、Android Chrome、iOS Safari、対象デスクトップで同じ `index.html` を使う。配信先の HTML 最適化・スクリプト書き換え・分析タグ挿入は無効にする。
+候補 `1.0.0-rc.3` の ZIP と同梱の `SHA256SUMS.txt` を照合し、Android Chrome、iOS Safari、対象デスクトップで同じ `index.html` を使う。配信先の HTML 最適化・スクリプト書き換え・分析タグ挿入は無効にする。
 
 ## 記録
 

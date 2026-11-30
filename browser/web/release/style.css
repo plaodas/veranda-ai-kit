@@ -5,3 +5,9 @@
 #research-form .check-label { font-weight: 500; }
 #notebook-preview { max-height: 32rem; }
 .guide details { margin-top: .75rem; }
+.release-candidate {
+    display: flex; flex-wrap: wrap; gap: .2rem .65rem; justify-content: center;
+    padding: .45rem 1rem; border-bottom: 1px solid var(--line);
+    background: #f2ede0; color: var(--ink); font-size: .86rem; text-align: center;
+}
+.release-candidate span { color: var(--muted); }
