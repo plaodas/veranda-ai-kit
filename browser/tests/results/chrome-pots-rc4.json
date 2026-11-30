@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "browser": "Chrome/158.0.8127.37",
+  "archiveAndRestore": true,
+  "childAndDraftReviewProtected": true,
+  "trainingBlocked": true,
+  "staleConfirmationRejected": true,
+  "atomicRollback": true,
+  "relatedRecordsDeleted": true,
+  "sha256": "efa94441c377e8c564fab335a7149fa6d3ef6505709665cd280c3ff87e2ba797"
+}

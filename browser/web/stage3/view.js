@@ -2,7 +2,8 @@
 
 globalThis.verandaView = (() => {
     const pageNames = {home: "ベランダ", new: "新しい個体を播種", run: "個体", marks: "観察のしおり",
-        guide: "栽培指南書", backup: "保存とバックアップ", share: "研究記録を書き出す"};
+        guide: "栽培指南書", growing: "人工知能を育てるということ",
+        backup: "保存とバックアップ", share: "研究記録を書き出す"};
     const number = value => value.toLocaleString("ja-JP");
     const dateLabel = value => new Date(value).toLocaleString("ja-JP", {dateStyle: "medium", timeStyle: "short"});
     const nameOf = individual => individual.name || "個体 " + individual.id.slice(0, 6);
@@ -262,6 +263,34 @@ globalThis.verandaView = (() => {
         return list;
     }
 
+    async function paintLineage(individual, individuals) {
+        const label = ui("individual-lineage");
+        label.replaceChildren();
+        label.hidden = true;
+        const parentRef = individual.parent;
+        if (!parentRef) return;
+        const byId = new Map(individuals.map(item => [item.id, item]));
+        const parent = byId.get(parentRef.individualId);
+        const observation = await transact(db, ["observations"], "readonly", tx =>
+            readRequest(tx.objectStore("observations").get(parentRef.observationId)));
+        const seen = new Set();
+        let ancestor = individual;
+        while (ancestor && !seen.has(ancestor.id)) {
+            seen.add(ancestor.id);
+            if (!ancestor.parent) break;
+            ancestor = byId.get(ancestor.parent.individualId);
+        }
+        const generation = ancestor && !ancestor.parent ? "第" + number(seen.size) + "世代" : "世代未確認";
+        label.append(generation + " · 親 ");
+        if (parent && observation?.individualId === parent.id) {
+            label.append(link(nameOf(parent), runPath(parent.id, observation.id)),
+                " · " + number(observation.step) + "更新時点の状態を継承");
+        } else {
+            label.append(parent ? nameOf(parent) : "個体を確認できません", " · 観察時点未確認");
+        }
+        label.hidden = false;
+    }
+
     function paintRun(individual, observations, records, target) {
         const ordered = newest(observations);
         const obs = ordered.find(point => point.id === target.obs) || ordered[0];
@@ -354,7 +383,13 @@ globalThis.verandaView = (() => {
         if (actual !== "run") document.onselectionchange = null;
         if (actual === "home") paintHome(individuals, await readShelf(db));
         if (actual === "marks") paintMarks(individuals, await readShelf(db), target.id);
-        if (actual === "run") paintRun(current.individual, current.observations, current.records, target);
+        if (actual === "run") {
+            paintRun(current.individual, current.observations, current.records, target);
+            await paintLineage(current.individual, individuals);
+        } else {
+            ui("individual-lineage").replaceChildren();
+            ui("individual-lineage").hidden = true;
+        }
         if (actual === "share") {
             ui("research-back").href = runPath(target.id);
             renderResearchShare(current.individual);
@@ -373,7 +408,7 @@ globalThis.verandaView = (() => {
             nameOf(current.individual) + "のファイルを準備" : "個体のファイルを準備";
         for (const element of document.querySelectorAll("[data-view], #missing")) element.hidden = element !== panel;
         for (const anchor of document.querySelectorAll("[data-nav]")) {
-            const section = {run: "home", new: "home", review: "compare", breed: "compare"}[actual] || actual;
+            const section = {run: "home", new: "home", review: "compare", breed: "compare", growing: "guide"}[actual] || actual;
             if (anchor.dataset.nav === section) {
                 anchor.setAttribute("aria-current", "page");
             } else anchor.removeAttribute("aria-current");

@@ -11,3 +11,10 @@
     background: #f2ede0; color: var(--ink); font-size: .86rem; text-align: center;
 }
 .release-candidate span { color: var(--muted); }
+.individual-lineage { font-size: .92rem; overflow-wrap: anywhere; }
+#growing { max-width: 46rem; margin-inline: auto; }
+.growing-intro, .growing-summary { max-width: 62ch; }
+.growing-steps { display: grid; gap: .75rem; margin-block: 1rem 1.25rem; }
+.growing-steps p { max-width: 62ch; }
+
+.growing-guide-link { margin-bottom: .75rem; }

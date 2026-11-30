@@ -34,7 +34,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wasm", type=Path,
                         default=ROOT / "target/wasm32-unknown-unknown/release/veranda_seed_poc.wasm")
-    parser.add_argument("--output", type=Path, default=ROOT / "dist/rc.3/index.html")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/rc.4/index.html")
     args = parser.parse_args()
     wasm = args.wasm.read_bytes()
     checkpoint = read(WEB / "checkpoint.js")
@@ -42,7 +42,7 @@ def main():
     stage4, release = WEB / "stage4", WEB / "release"
     worker = runtime_worker(reference, read(stage4 / "initialize.worker.js"))
     assets = {
-        "build": "1.0.0-rc.3", "comparison": True, "potManagement": True,
+        "build": "1.0.0-rc.4", "comparison": True, "potManagement": True,
         "implementation": hashlib.sha256(wasm + (checkpoint + "\n" + reference).encode()).hexdigest(),
         "wasm": base64.b64encode(wasm).decode("ascii"), "worker": checkpoint + "\n" + worker,
         "notebook": read(ROOT / "docs/FREE_RESEARCH_NOTEBOOK.md"),
@@ -72,6 +72,7 @@ def main():
         "POT_MANAGEMENT": read(WEB / "stage5/manage.html"),
         "LOCAL_TEXT_FIELD": read(release / "text.html"),
         "RELEASE_GUIDE": read(release / "guide.html"),
+        "GROWING_EXPLAINED": read(release / "growing.html"),
         "RESEARCH_SHARE": read(release / "share.html"),
     }
     fragments["RELEASE_CANDIDATE"] = (

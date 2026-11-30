@@ -78,13 +78,22 @@ def check(browser, origin, root, candidate, legacy):
             previous = 2
         url = origin + "/" + candidate.name
         command("Page.navigate", {"url": url})
-        js("await until(() => control('refresh')?.disabled === false && ASSETS.build === '1.0.0-rc.3');")
+        js("await until(() => control('refresh')?.disabled === false && ASSETS.build === '1.0.0-rc.4');")
         assert js("return (await listIndividuals(db)).length;") == previous
         for version, saved_json in enumerate(vintage, 1):
             assert js(f"""
                 const raw = JSON.parse({json.dumps(saved_json)});
                 return raw.version === {version} && (await decodeBackup(raw)).individuals.length === {version};
             """)
+        view(js, "#guide", "#notebook-download")
+        assert js("""
+            const before = canonicalJSON(await readArchive(db));
+            control('guide').querySelector('a[href="#growing"]').click();
+            await until(() => !control('growing').hidden && !busy);
+            return control('growing').querySelector('h1').textContent === '人工知能を育てるということ' &&
+                control('growing').querySelectorAll('h2').length === 5 &&
+                !training && !activeEngine && canonicalJSON(await readArchive(db)) === before;
+        """)
         view(js, "#guide", "#notebook-download")
         assert js("return control('notebook-preview').textContent.includes('## 自由欄');")
         js("control('notebook-download').click();")
@@ -186,12 +195,45 @@ def check(browser, origin, root, candidate, legacy):
             control('train').click();
             await until(() => control('save-position').textContent.includes('保存済み 20 更新') && !busy);
         """)
+        assert js("""
+            const parent = current.individual;
+            const point = current.observations.find(item => item.step === 10);
+            const original = canonicalJSON(await readIndividual(db, parent.id));
+            const child = await breedIndividual(db, {
+                individualId: parent.id, observationId: point.id, name: '来歴試験の子'
+            });
+            location.hash = '#run/' + child.id;
+            await until(() => control('individual-heading').textContent === child.name && !busy);
+            const label = control('individual-lineage');
+            if (label.hidden || !label.textContent.includes('第2世代') ||
+                !label.textContent.includes(parent.name) || !label.textContent.includes('10更新時点') ||
+                label.querySelector('a').getAttribute('href') !== '#run/' + parent.id + '/' + point.id) return false;
+            control('observe').click();
+            await until(() => current.observations.length === 1 && !busy);
+            const childPoint = current.observations[0];
+            const grandchild = await breedIndividual(db, {
+                individualId: child.id, observationId: childPoint.id, name: '来歴試験の孫'
+            });
+            location.hash = '#run/' + grandchild.id;
+            await until(() => control('individual-heading').textContent === grandchild.name && !busy);
+            if (!label.textContent.includes('第3世代') || !label.textContent.includes(child.name) ||
+                !label.textContent.includes('0更新時点')) return false;
+            const review = await createReview(db, [{individualId: parent.id, observationId: point.id},
+                {individualId: child.id, observationId: childPoint.id}]);
+            location.hash = '#review/' + review;
+            await until(() => !control('review').hidden && !busy);
+            const markup = control('main').innerHTML;
+            return label.hidden && !label.innerHTML && !markup.includes(parent.name) && !markup.includes(child.name) &&
+                !markup.includes(parent.id) && !markup.includes(child.id) && !markup.includes(point.id) &&
+                canonicalJSON(await readIndividual(db, parent.id)) === original;
+        """)
         for method, address, kind in requests:
             assert method == "GET" and address in (legacy_url, url) and kind == "Document", requests
         return {"browser": command("Browser.getVersion")["product"], "sha256": sha256(candidate.read_bytes()).hexdigest(),
                 "previousLibraryPreserved": bool(legacy), "legacyBackupVersions": list(range(1, len(vintage) + 1)),
                 "utf8Preview": True, "backupV3Restored": True,
                 "resumedAt": 20, "resumeWithOfflineEmulation": True,
+                "explanationIsReadOnly": True, "parentAndGenerationVisible": True, "anonymousLineageHidden": True,
                 "sharedBytesMatchPreview": True, "documentOnlyHttpRequests": len(requests)}
 
 
