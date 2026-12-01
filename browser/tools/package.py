@@ -1,4 +1,4 @@
-"""Collect the explicit local review archive and stable SHA-256 list."""
+"""Collect the browser release archive and stable SHA-256 list."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -6,8 +6,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist/rc.7"
-NAME = "Veranda-AI-Kit-1.0.0-rc.7-review"
+DIST = ROOT / "dist/v1.0.0"
+NAME = "Veranda-AI-Kit-1.0.0-browser"
 
 
 def main():

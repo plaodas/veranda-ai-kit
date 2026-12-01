@@ -101,9 +101,9 @@ browser/web/starter.txt
 browser/web/worker.js
 ```
 
-## レビュー ZIP の収録範囲
+## v1.0.0 のブラウザ配布 ZIP の収録範囲
 
-配布レビュー ZIP の一覧。アプリ本体は `index.html`。利用者の学習・実験データ、旧研究の Git 履歴・学習済み重み・学習原本・実験記録、開発用フィクスチャ、Python 実行ファイルとライブラリは収録しない。公開判定は別途行う。
+配布 ZIP の一覧。アプリ本体は `index.html`。利用者の学習・実験データ、旧研究の Git 履歴・学習済み重み・学習原本・実験記録、開発用フィクスチャ、Python 実行ファイルとライブラリは収録しない。GitHub のソースには独立 Kit の Git 履歴と Python 参照実装を含める。
 
 ```text
 LICENSE

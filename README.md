@@ -4,11 +4,15 @@
 
 ## ブラウザ版
 
-初版の主たる配布対象です。ベランダ、学習テキストの取り込み、観察・選抜・育種をブラウザで使います。公開承認前の候補と試験手順は [ブラウザ版の案内](browser/README.md) にあります。
+初版の主たる配布対象です。ブラウザで文章を使って小さな人工知能を育て、学習前後の生成文を読み比べられます。ベランダの「種をまく」から始められます。観察のしおり、比較・選抜・育種、研究記録の書き出しを使えます。
+
+[ブラウザで開く](https://plaodas.github.io/veranda-ai-kit/) · [GitHub Releases](https://github.com/plaodas/veranda-ai-kit/releases/tag/v1.0.0) · [ブラウザ版の案内](browser/README.md)
+
+iOS Safari は実機動作未確認です。端末での確認状況や既知の制約を公開文書に記載しています。[動作確認と既知の制約](browser/docs/RELEASE_STATUS.md)
 
 ## Python 参照版の起動
 
-現在は Python のソース配布版です。確認済みの環境は Linux x86_64、CPython 3.12 と CPU 版 PyTorch。プロジェクトのルートで実行します。
+Python／PyTorch の研究用参照実装をソースに収録しています。以下は Python 版の操作です。確認済みの環境は Linux x86_64、CPython 3.12 と CPU 版 PyTorch。プロジェクトのルートで実行します。
 
 ```sh
 python3.12 -m venv .venv
@@ -16,9 +20,9 @@ python3.12 -m venv .venv
 .venv/bin/python -m veranda_kit
 ```
 
-初回の依存取得にはネットワークを使います。以後の起動と実験はオフラインで完結します。ブラウザが開かない場合は起動時に表示された `127.0.0.1` の URL を開きます。開発環境では `python -m veranda_kit ui --no-browser` でも起動できます。GPU や外部 API は不要です。初心者向けの署名済み配布物は公開前の検証対象です。
+初回の依存取得にはネットワークを使います。以後の起動と実験はオフラインで完結します。ブラウザが開かない場合は起動時に表示された `127.0.0.1` の URL を開きます。開発環境では `python -m veranda_kit ui --no-browser` でも起動できます。GPU や外部 API は不要です。
 
-## 最初の観察
+## Python 参照版での最初の観察
 
 1. ベランダで「はじめての栽培」から播種・栽培を開始します。既定値は 50 更新、学習の時間上限は 120 秒です。最後の生成・保存が上限の後に続く場合があります。
 2. 学習前と保存後の生成を読み比べます。生成文内で範囲を選び「しおりを挟む」を押すと、その部分と出どころをその場で保存します。キーボードでも生成欄にフォーカスし、Shift と矢印キーで範囲を選べます。
@@ -36,6 +40,6 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-CLI とブラウザは同じ保存形式を使います。別のプロセスで同じ保存先を開く場合は先にブラウザ版のサーバーを終了します。`--data` はサブコマンドの前に指定します。
+Python 参照版の CLI とローカル UI は同じ保存形式を使います。別のプロセスで同じ保存先を開く場合は先に Python 参照版のローカルサーバーを終了します。`--data` はサブコマンドの前に指定します。
 
 [自由研究帳](docs/RESEARCH.md) · [実装・検証状況](docs/STATUS.md) · [移植元](PROVENANCE.md) · [第三者の告知](THIRD_PARTY_NOTICES.md)

@@ -152,7 +152,7 @@ def check(browser, origin, root, candidate, legacy):
             previous = 2
         url = origin + "/" + candidate.name
         command("Page.navigate", {"url": url})
-        js("await until(() => control('refresh')?.disabled === false && ASSETS.build === '1.0.0-rc.7');")
+        js("await until(() => control('refresh')?.disabled === false && ASSETS.build === '1.0.0');")
         assert js("return (await listIndividuals(db)).length;") == previous
         for version, saved_json in enumerate(vintage, 1):
             assert js(f"""
