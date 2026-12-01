@@ -1,17 +1,17 @@
 # クリスマスプレゼント公開チェック
 
-2026-12-01（JST） · **RC.7 は 4 / 8 完了**。RC.6 は 4 / 8 の時点の記録を保持する。配信と実機受入の記録は候補版ごとに保持する。
+2026-12-01（JST） · **v1.0.0 を正式公開。6 / 8 完了**。iOS Safari の実機確認と第三者試験の未確認項目を残す。配信と実機受入の記録は候補版ごとに保持する。
 
 | 項目 | 状態と完了条件 |
 | --- | --- |
 | 素材別ライセンスの確定・承認 | **完了**。配布責任者が 2026-11-30（JST）に承認。素材台帳と RC に反映した。[素材台帳](ASSET_RIGHTS.md#確定したライセンス) |
 | 独立リポジトリの収録内容と再ビルドの確認 | **現 RC は完了**。独立履歴、ソース・ZIP の収録一覧、クリーンなソースからの同一生成を照合した。最終版を固定する際も同じ確認を行う。 |
-| GitHub Pagesでの実配信・通信確認 | **RC.7 完了**。GitHub Pages の別 URL で固定版を配信し、ルートの RC.6 も照合した。[RC.7 試験ページ](https://plaodas.github.io/veranda-ai-kit/rc.7/) |
+| GitHub Pagesでの実配信・通信確認 | **v1.0.0 完了**。正式版の配信と RC.7 試験ページの保持を確認した。[正式版](https://plaodas.github.io/veranda-ai-kit/) · [RC.7 試験ページ](https://plaodas.github.io/veranda-ai-kit/rc.7/) |
 | Android ChromeでRC版の受入試験 | **RC.7 の最終実機確認完了（利用者報告）**。機種・詳細版・項目別の判定は未確認。RC.6 の結果は別途記録。 |
 | iOS SafariでRC版の受入試験 | **実機動作未確認**。保存・再開・バックアップの書き出しと復元を含め、iPhone 実機の結果を記録する。 |
 | 第三者による初回操作・自由探索試験 | **RC.7 は導線の改善を確認（利用者報告）**。無介助での初回観察と自由探索の項目別結果は未確認。[第三者試験の記録](#rc7-の第三者試験と機能確定) |
-| 最終配布物の固定・ハッシュ照合 | **ローカル照合済み**。正式版 HTML・ZIP・ソースを固定した。承認後の配信先とダウンロードファイルの照合はこれから実施する。 |
-| v1.0.0正式公開 | **公開承認待ち**。責任者が公開範囲、告知、配布物を承認してから実施する。 |
+| 最終配布物の固定・ハッシュ照合 | **完了**。正式版 HTML と公開 ZIP のバイト一致、タグとソースの収録内容を照合した。 |
+| v1.0.0正式公開 | **完了**。配布責任者承認後、正式ソース、タグ、Pages、GitHub Release を公開した。[Release](https://github.com/plaodas/veranda-ai-kit/releases/tag/v1.0.0) |
 
 Android、iOS、第三者試験の具体的な項目は [受入手順](ACCEPTANCE.md)、Chrome のローカル HTML からのバックアップ読み込みを含む既知事象は [実装範囲と既知事象](RELEASE_STATUS.md) を参照する。
 
@@ -88,7 +88,22 @@ RC.7 を v1.0.0 の機能面の最終候補とし、機能・画面・学習エ�
 
 - 正式ソース `758de0400b13c52d89969f7296b8134b3731fd8e` と配布 HTML・ZIP をローカルで固定した。HTML SHA-256 は `0c9a36eec96f003e1c856592e7678276fe3aaaa41890f582f0af28bcb0e7f1a9`。ブラウザ ZIP SHA-256 は `f3e3e758734c5aeceaeb298f52eebcc55aab032df8e9a4146ce8acb876842cc5`。ブラウザ ZIP の内部23ファイル、素材別ライセンスと告知、独立 Kit のソース118ファイル、CSP ハッシュを照合した。
 - Windows Chrome・Edge の隔離環境で、v1.0.0 の初回操作、RC.7 の保存領域の引き継ぎ、バックアップの復元と学習再開を確認した。RC.7 の Android Chrome 最終実機確認は完了（利用者報告）。iOS Safari は実機動作未確認。
-- Pages のローカル準備コミットは `5990b77b8c04c4f24bce60e1524449106fb513cd`。GitHub Release 本文と添付物をローカルに用意した。未反映のソースを対象にした GitHub Release 下書きは GitHub が拒否した。リモートに正式ソースやタグ、Release はなく、ルートの RC.6 と別 URL の RC.7 は引き続き固定ファイルと一致する。
+- Pages の準備コミットは `5990b77b8c04c4f24bce60e1524449106fb513cd`。正式ソースの反映後に、承認済みファイルを添付した Release の下書きを作成した。
+
+## v1.0.0 の公開記録
+
+2026-12-01 13:06 JST に GitHub Release を公開した。既定ブランチは `main`。注釈付きタグ `v1.0.0` は承認済みのソースコミット `758de0400b13c52d89969f7296b8134b3731fd8e` を参照する。タグから取得した GitHub のソース ZIP は承認済み ZIP の全118ファイルと内容が一致した。[正式ソース](https://github.com/plaodas/veranda-ai-kit/tree/v1.0.0) · [Release](https://github.com/plaodas/veranda-ai-kit/releases/tag/v1.0.0)
+
+| 公開物 | SHA-256 |
+| --- | --- |
+| [正式版 HTML](https://plaodas.github.io/veranda-ai-kit/) | `0c9a36eec96f003e1c856592e7678276fe3aaaa41890f582f0af28bcb0e7f1a9` |
+| [ブラウザ配布 ZIP](https://github.com/plaodas/veranda-ai-kit/releases/download/v1.0.0/Veranda-AI-Kit-1.0.0-browser.zip) | `f3e3e758734c5aeceaeb298f52eebcc55aab032df8e9a4146ce8acb876842cc5` |
+| [RC.7 試験ページ](https://plaodas.github.io/veranda-ai-kit/rc.7/) | `abc3866ae4fe8a44179c71cea2ad021ee7f172ffff8722c99d845df0c1a6b938` |
+
+- Pages の正式 HTML、SHA 台帳、動作確認文書、素材台帳は固定ファイルとバイト一致した。RC.7 の試験ページも固定版とバイト一致した。[Pages の SHA 台帳](https://plaodas.github.io/veranda-ai-kit/SHA256SUMS.txt)
+- 公開 Release から取得した ZIP と SHA-256 ファイルは両方とも承認済みファイルとバイト一致した。[ZIP の SHA-256](https://github.com/plaodas/veranda-ai-kit/releases/download/v1.0.0/Veranda-AI-Kit-1.0.0-browser.zip.sha256)
+- Windows Chrome と Edge で実 URL を開き、正式版表示、導線、CSP、10更新と生成、バックアップの保存・復元、20更新までの再開を確認した。観測した HTTP(S) 通信は HTML 取得の2件。CSP は試験用 fetch と未許可のインラインスクリプトを拒否した。[Chrome の結果](../tests/results/chrome-pages-v1.0.0.json) · [Edge の結果](../tests/results/edge-pages-v1.0.0.json)
+- Android Chrome の RC.7 最終実機確認は利用者報告。項目別ログは未取得。iOS Safari は実機動作未確認。第三者試験の未完了事項と既知の制約を配布文書に残した。[動作確認と既知の制約](RELEASE_STATUS.md)
 
 ## RC.1 の照合記録
 
