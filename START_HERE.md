@@ -1,12 +1,12 @@
-# Veranda AI Kit 1.0.0-rc.6
+# Veranda AI Kit 1.0.0
 
-正式公開前のリリース候補です。試験時は同梱のハッシュを照合してください。
+文章で小さな人工知能を育て、学習前後の生成文を読み比べる研究キットです。同梱の `SHA256SUMS.txt` でファイルを照合できます。
 
-1. [GitHub Pages の実機試験ページ](https://plaodas.github.io/veranda-ai-kit/) を開き、画面上部が `1.0.0-rc.6` であることを確認します。同じ配信元を同じブラウザで使うと、保存済みの個体を引き継げます。
-2. ブラウザで開き、「栽培指南書」から進みます。最初は同梱テキストで播種し、学習前と10更新後の文章を読み比べられます。
-3. 続きを育てるには、同じ URL を同じブラウザで開きます。別の端末へ移す場合は「保存とバックアップ」を使います。共有用の研究記録 JSON は観察を渡すためのファイルです。
+1. [ブラウザ版](https://plaodas.github.io/veranda-ai-kit/) を開き、画面上部に `1.0.0` と表示されることを確認します。ダウンロード版は ZIP をすべて展開して `index.html` を開きます。端末から直接開く場合は、ブラウザのローカルファイル対応によって保存・復元の挙動が異なります。
+2. ベランダの「種をまく」から栽培を始められます。「初めての方へ」では人工知能を育てる仕組みを読めます。播種と個体の画面では、補助説明を隠したり表示したりできます。
+3. 続きを育てるには、同じサイトを同じブラウザで開きます。GitHub Pages の試験版と正式版は同じサイトの保存先を使います。別の端末へ移す場合は「保存とバックアップ」を使います。共有用の研究記録 JSON は観察を渡すためのファイルです。
 
-[実機と第三者の試験手順](browser/docs/ACCEPTANCE.md) · [空欄の自由研究帳](browser/docs/FREE_RESEARCH_NOTEBOOK.md) · [既知事象](browser/docs/RELEASE_STATUS.md)
+iOS Safari は実機動作未確認です。[動作確認と既知の制約](browser/docs/RELEASE_STATUS.md) · [実機と第三者の試験手順](browser/docs/ACCEPTANCE.md) · [空欄の自由研究帳](browser/docs/FREE_RESEARCH_NOTEBOOK.md)
 
 「人工知能を育てるということ」の本文は © 2026 Veranda AI contributors、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。改変時はその旨を表示してください。挿絵を構成する自作 HTML・CSS には MIT が適用されます。
 
